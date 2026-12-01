@@ -2,7 +2,7 @@
 
 This calendar is a non-commercial page for a small group of friends. Nothing here is sold, and the page does not load analytics or advertising.
 
-Original work in this repository (illustrations, placeholder animations, layout, and the little chime) was made for this project and is not a third-party asset.
+Original work in this repository (illustrations, layout, and the little chime) was made for this project and is not a third-party asset.
 
 ## Fonts
 
@@ -10,42 +10,24 @@ All four families are under the [SIL Open Font License 1.1](assets/fonts/OFL.txt
 
 | Font | Used for | Copyright |
 | --- | --- | --- |
-| [Fraunces](https://github.com/undercasetype/Fraunces) | Titles and the conversation questions | Copyright 2020 The Fraunces Project Authors |
-| [Nunito](https://github.com/googlefonts/nunito) | Interface text, and the lettering drawn into the sun and the Can't Stop board | Copyright 2014 The Nunito Project Authors |
-| [Caveat](https://github.com/googlefonts/caveat) | Door numbers and "Spin that wheel" | Copyright 2014 The Caveat Project Authors |
-| [Great Vibes](https://github.com/googlefonts/great-vibes) | The word "Everything" | Copyright 2010 The Great Vibes Project Authors |
+| [Fraunces](https://github.com/undercasetype/Fraunces) | Titles and longer passages | Copyright 2020 The Fraunces Project Authors |
+| [Nunito](https://github.com/googlefonts/nunito) | Interface text, and lettering drawn into some illustrations | Copyright 2014 The Nunito Project Authors |
+| [Caveat](https://github.com/googlefonts/caveat) | Door numbers and informal display lettering | Copyright 2014 The Caveat Project Authors |
+| [Great Vibes](https://github.com/googlefonts/great-vibes) | Script lettering | Copyright 2010 The Great Vibes Project Authors |
 
 ## Conversation prompts
 
-Five questions are short excerpts from the "36 Questions" closeness procedure, and only the friendly, non-romantic ones:
+A few short, friendly excerpts from the "36 Questions" closeness procedure appear on the calendar. The full set is not reproduced, and the wording is not listed in this public repository.
 
-- Given the choice of anyone in the world, whom would you want as a dinner guest?
-- What would constitute a perfect day for you?
-- What is your most treasured memory?
-- If you could wake up tomorrow having gained any one quality or ability, what would it be?
-- What is the greatest accomplishment of your life?
+Source: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D., & Bator, R. J. (1997). The experimental generation of interpersonal closeness: A procedure and some preliminary findings. *Personality and Social Psychology Bulletin, 23*(4), 363–377.
 
-Source: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D., & Bator, R. J. (1997). The experimental generation of interpersonal closeness: A procedure and some preliminary findings. *Personality and Social Psychology Bulletin, 23*(4), 363–377. The full set is not reproduced.
+## Pictures and animations
 
-## Pictures and animations made for this calendar
+Decorative illustrations and textures in `assets/` (the pine swag, the birch-door favicon, grain, and other original drawings) were made for this calendar. The birch planks are CSS and a small SVG pattern, not a downloaded texture.
 
-| File | What it is |
-| --- | --- |
-| `assets/images/good-morning.svg` | Smiling sun with the words GOOD MORNING |
-| `assets/images/gems.svg` | Pile of gems on a cushion |
-| `assets/images/prize-wheel.svg` | Decorative prize wheel (it does not spin as a game) |
-| `assets/images/cant-stop.svg` | Original drawing of a Can't Stop board, columns 2–12, with four dice |
-| `assets/images/garland.svg` | Pine swag, bow, berries, and ornaments |
-| `assets/favicon.svg` | Birch door |
-| `assets/textures/noise.png` | Procedural grain |
-| `assets/gifs/price-is-right.gif` | **Placeholder.** Original title card, not footage or a logo from the show |
-| `assets/gifs/family-feud.gif` | **Placeholder.** Original title card, not footage or a logo from the show |
+Some doors use short GIFs found on the public web, credited here by source site (GIPHY, and one from Reddit). Those files are not official show or publisher artwork. A private inventory kept off this repository lists the exact file-by-file sources and page URLs.
 
-The birch planks are CSS and a small SVG pattern, not a downloaded texture.
-
-*The Price Is Right* and *Family Feud* are names of television shows, used only so a door can say which show it is for. No show footage, theme audio, or logos are included. Drop a replacement GIF on top of the placeholder file if you have one you are allowed to use.
-
-*Can't Stop* is Sid Sackson's game (1980). The board drawing is original, so it could match the birch calendar. It is not the publisher's artwork. A public-domain schematic of an early board exists on Wikimedia Commons ([File:Cant stop.svg](https://commons.wikimedia.org/wiki/File:Cant_stop.svg), François Haffner, 2006, public domain) and was not copied into this site. The "Play on Board Game Arena" button points at [the Can't Stop panel](https://en.boardgamearena.com/gamepanel?game=cantstop).
+Where a door refers to a trademarked television show or board game, the name is used only to identify it. No official footage, theme audio, logos, or publisher artwork is claimed as ours.
 
 ## Sound
 
@@ -53,4 +35,4 @@ The chime is a few sine tones generated in the browser when sound is turned on. 
 
 ## YouTube
 
-Short doors do not ship a video. Until a link is pasted into `content.js`, they say "Short coming soon" and do not contact YouTube. After a link is added, pressing Play loads `https://www.youtube-nocookie.com`. That is the only third-party request the site can make. See the README for the privacy tradeoff.
+Short doors do not ship a video. Until a link is pasted into `content.js`, they say a short is coming soon and do not contact YouTube. After a link is added, pressing Play loads `https://www.youtube-nocookie.com`. That is the only third-party request the site can make. See the README for the privacy tradeoff.

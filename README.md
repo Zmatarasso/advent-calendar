@@ -12,7 +12,7 @@ Then visit [http://127.0.0.1:41773](http://127.0.0.1:41773).
 
 ## Edit what is behind each door
 
-Everything a visitor can open lives in [`content.js`](content.js). Change the words, save, refresh. Pictures and GIFs go in `assets/`. Paths in `content.js` are relative to the site root, for example `assets/gifs/price-is-right.gif`.
+Everything a visitor can open lives in [`content.js`](content.js). Change the words, save, refresh. Pictures and GIFs go in `assets/`. Paths in `content.js` are relative to the site root, for example `assets/g/a1.gif`.
 
 The cookie and `localStorage` remember only which door numbers are open (`{"y":2026,"d":[1,2]}`). They never store titles, sentences, or file paths. Edit a door any time before someone opens it, and also after: an already-open door stays open and shows the new words on the next visit.
 
@@ -29,47 +29,11 @@ Each door can carry:
 | `alt` | Description of the picture |
 | `url` | Link on a mixed door, or a YouTube link |
 | `linkLabel` | The button text for that link |
-| `presentation` | `tag`, `sun`, `wheel`, `gems`, or leave it off |
+| `presentation` | Optional layout hint, or leave it off |
 
 `year` at the top of the file is the December the doors belong to. A door opens on or after its date in the visitor's own time zone.
 
-Some days share one definition on purpose. `spinDay`, `sunDay`, `showDay`, `shortDay`, and `cantStop` are functions near the top of `content.js`. Edit the function to change every day that uses it. December 25 is its own object, not `spinDay`.
-
-### Day by day
-
-| Day | Kind | What is inside |
-| --- | --- | --- |
-| 1 | GIF | The Price Is Right — placeholder, shared file |
-| 2 | Image | Good morning sun |
-| 3 | Text | Conversation starter — dinner guest |
-| 4 | YouTube | Short coming soon |
-| 5 | Text | Spin that wheel |
-| 6 | GIF | Family Feud — placeholder, shared file |
-| 7 | Text | Spin that wheel |
-| 8 | Text | Conversation starter — a perfect day |
-| 9 | YouTube | Short coming soon |
-| 10 | Mixed | A pile of gems, and the word Everything |
-| 11 | GIF | The Price Is Right — same placeholder file as day 1 |
-| 12 | Image | Good morning sun |
-| 13 | Mixed | Can't Stop, plus a link to Board Game Arena |
-| 14 | Text | Conversation starter — a treasured memory |
-| 15 | YouTube | Short coming soon |
-| 16 | GIF | Family Feud — same placeholder file as day 6 |
-| 17 | Text | Spin that wheel |
-| 18 | YouTube | Short coming soon |
-| 19 | Text | Conversation starter — a quality or ability |
-| 20 | Image | Good morning sun |
-| 21 | GIF | The Price Is Right — same placeholder file as day 1 |
-| 22 | Mixed | Can't Stop, plus a link to Board Game Arena |
-| 23 | YouTube | Short coming soon |
-| 24 | Text | Conversation starter — a great accomplishment |
-| 25 | Image | Finale: GOOD MORNING. HE IS BORN |
-
-Counts: 5 game-show GIFs, 5 conversation starters, 3 good-morning suns, 2 Can't Stop, 5 YouTube Shorts, 1 gems door, 3 "Spin that wheel" doors (5, 7, and 17), and 1 Christmas finale. Nothing is left as an empty TBD slot. The five Shorts stay "coming soon" until a link is pasted in.
-
-### Game-show GIFs
-
-Days 1, 11, and 21 use `assets/gifs/price-is-right.gif`. Days 6 and 16 use `assets/gifs/family-feud.gif`. Both files are original placeholder cards marked "Placeholder GIF", because show footage is copyrighted and is not bundled here. Replace the file (keep the name) or point `src` at a new file under `assets/gifs/`. The caption on those doors is the TODO line.
+Some days share a helper function in `content.js` so one edit covers every door that uses it. Other days are written as their own objects. The inventory of what sits behind each door is kept in a private notes file, not in this repository.
 
 ### YouTube Shorts
 
@@ -88,7 +52,7 @@ This is the only third-party request the site makes, and only after that click. 
 
 ### Conversation starters
 
-The five prompts are friendly ones from Aron et al., 1997. They are listed in [CREDITS.md](CREDITS.md). They render as a kraft gift tag. Romance, partner exercises, and the heavy prompts (death, family tragedy) are not used.
+Some doors are short conversation prompts. They render as a kraft gift tag. The academic source is cited in [CREDITS.md](CREDITS.md). The wording itself is not listed here.
 
 ## Try a future day
 
@@ -124,14 +88,14 @@ The value looks like `{"y":2026,"d":[1,2]}`: the season year, then the opened da
 2. In `index.html`, bump the one version line: `window.ADVENT_VERSION = "1";` becomes `"2"`, then `"3"`, and so on.
 3. Deploy `index.html`, `content.js`, and any new pictures together.
 
-That version is added to `content.js`, `app.js`, `styles.css`, and every picture path (`assets/gifs/price-is-right.gif?v=2`). Browsers and GitHub Pages treat that as a new file, so an old cached copy cannot hide the edit. `content.js` and `app.js` are also fetched with `cache: "no-cache"`, so a reload asks the server again instead of trusting a stale script.
+That version is added to `content.js`, `app.js`, `styles.css`, and every picture path (`assets/g/a1.gif?v=2`). Browsers and GitHub Pages treat that as a new file, so an old cached copy cannot hide the edit. `content.js` and `app.js` are also fetched with `cache: "no-cache"`, so a reload asks the server again instead of trusting a stale script.
 
 GitHub Pages may still hold the previous `index.html` for about ten minutes. After that, a normal visit picks up the new version. You do not reset the calendar: open doors stay open and render whatever `content.js` says now.
 
 On nginx, you can also tell the browser to recheck the scripts:
 
 ```nginx
-location ~* ^/(content\.js|app\.js|styles\.css)$ {
+location ~* ^/(content\.js|app\.js|styles.css)$ {
     add_header Cache-Control "no-cache";
 }
 ```
@@ -151,7 +115,7 @@ The folder is ready to publish as a project site. There is no build. Paths are r
 
 Open the address with the trailing slash. After you change a door, bump `ADVENT_VERSION` in `index.html` and push that file with `content.js` and any new pictures.
 
-The site is public to anyone with the address. There is no login, by design. Do not put secrets in `content.js`.
+The site is public to anyone with the address. There is no login, by design. Do not put secrets in `content.js`. A GitHub Pages site on a free personal account has to live in a public repository, so anything committed here (including git history) is visible.
 
 ### nginx, or a small static server
 
@@ -178,7 +142,7 @@ add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; fo
 
 ## Accessibility
 
-Doors are buttons. They open from the keyboard. The note sits in a dialog: Escape closes it, focus returns to the door, and the backdrop click closes it too. Pictures have alt text. The locked-door line is an aria-live status. `prefers-reduced-motion` turns off the snow, the twinkle, the door swing, the wiggle, and the spinning wheel.
+Doors are buttons. They open from the keyboard. The note sits in a dialog: Escape closes it, focus returns to the door, and the backdrop click closes it too. Pictures have alt text. The locked-door line is an aria-live status. `prefers-reduced-motion` turns off the snow, the twinkle, the door swing, the wiggle, and decorative spins.
 
 ## Screenshots
 

@@ -21,39 +21,9 @@
  *   VIDEO_ID
  * Nothing is loaded from YouTube until a visitor presses Play.
  *
- * Days that share one picture on purpose:
- *   The Price Is Right  → assets/gifs/price-is-right.gif   (1, 11, 21)
- *   Family Feud         → assets/gifs/family-feud.gif      (6, 16)
- *   Good morning        → assets/images/good-morning.svg   (2, 12, 20)
- *   Can't Stop          → assets/images/cant-stop.svg      (13, 22)
- *   Spin that wheel     → the same words and wheel         (5, 7, 17)
- *
- * Day index
- *  1 gif      The Price Is Right
- *  2 image    Good morning sun
- *  3 text     Conversation starter
- *  4 youtube  Short coming soon
- *  5 text     Spin that wheel
- *  6 gif      Family Feud
- *  7 text     Spin that wheel
- *  8 text     Conversation starter
- *  9 youtube  Short coming soon
- * 10 mixed    Gems — Everything
- * 11 gif      The Price Is Right
- * 12 image    Good morning sun
- * 13 mixed    Can't Stop
- * 14 text     Conversation starter
- * 15 youtube  Short coming soon
- * 16 gif      Family Feud
- * 17 text     Spin that wheel
- * 18 youtube  Short coming soon
- * 19 text     Conversation starter
- * 20 image    Good morning sun
- * 21 gif      The Price Is Right
- * 22 mixed    Can't Stop
- * 23 youtube  Short coming soon
- * 24 text     Conversation starter
- * 25 image    Finale — GOOD MORNING. HE IS BORN
+ * Some days share a helper function so one edit covers every door that uses it.
+ * The inventory of what sits behind each door is kept in a private notes file,
+ * not in this comment block.
  */
 (function () {
   var promptNote = "From the 36 Questions (Aron, Melinat, Aron, Vallone and Bator, 1997) — a friendly one.";
@@ -84,20 +54,15 @@
     };
   }
 
-  function showDay(day, show) {
-    var price = show === "price";
+  function showDay(day, title, src, alt) {
     return {
       day: day,
       type: "gif",
-      title: price ? "The Price Is Right" : "Family Feud",
-      src: price ? "assets/gifs/price-is-right.gif" : "assets/gifs/family-feud.gif",
-      alt: price
-        ? "Placeholder animation that says The Price Is Right. A real show GIF has not been added yet."
-        : "Placeholder animation that says Family Feud. A real show GIF has not been added yet.",
+      title: title,
+      src: src,
+      alt: alt,
       text: "",
-      caption: price
-        ? "TODO: replace assets/gifs/price-is-right.gif with a show clip."
-        : "TODO: replace assets/gifs/family-feud.gif with a show clip."
+      caption: ""
     };
   }
 
@@ -145,12 +110,12 @@
     title: "The birch calendar",
     lede: "Twenty-five little doors on birch bark, from the first of December through Christmas. Open the one for today. It stays open on this device.",
     days: [
-      showDay(1, "price"),
+      showDay(1, "The Price Is Right", "assets/g/a1.gif", "A television game-show host in a plaid jacket pointing toward the camera."),
       sunDay(2),
       question(3, "Given the choice of anyone in the world, whom would you want as a dinner guest?"),
       shortDay(4),
       spinDay(5),
-      showDay(6, "feud"),
+      showDay(6, "Family Feud", "assets/g/b1.gif", "A television game-show answer board, with a large red X over two of the answers."),
       spinDay(7),
       question(8, "What would constitute a perfect day for you?"),
       shortDay(9),
@@ -164,17 +129,17 @@
         alt: "A sparkling pile of gems in different cuts and colors: ruby, emerald, sapphire, amethyst, citrine, and diamond, resting on a green cushion.",
         caption: ""
       },
-      showDay(11, "price"),
+      showDay(11, "The Price Is Right", "assets/g/a2.gif", "A contestant spinning a large numbered prize wheel on a game-show stage."),
       sunDay(12),
       cantStop(13),
       question(14, "What is your most treasured memory?"),
       shortDay(15),
-      showDay(16, "feud"),
+      showDay(16, "Family Feud", "assets/g/b2.gif", "A game-show host reacting with surprise, with contestants smiling behind him."),
       spinDay(17),
       shortDay(18),
       question(19, "If you could wake up tomorrow having gained any one quality or ability, what would it be?"),
       sunDay(20),
-      showDay(21, "price"),
+      showDay(21, "The Price Is Right", "assets/g/a3.gif", "A chip bouncing down a brightly colored pegged game board."),
       cantStop(22),
       shortDay(23),
       question(24, "What is the greatest accomplishment of your life?"),
