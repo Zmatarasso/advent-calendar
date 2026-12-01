@@ -132,7 +132,7 @@
       sunDay(12),
       cantStop(13),
       birdDay(14, "assets/g/c3.jpg"),
-      shortDay(15),
+      shortDay(15, "https://www.youtube.com/shorts/cxPHLpJJnEs"),
       showDay(16, "Family Feud", "assets/g/b2.gif", "A game-show host reacting with surprise, with contestants smiling behind him."),
       spinDay(17),
       shortDay(18),
