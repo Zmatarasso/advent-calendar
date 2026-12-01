@@ -64,14 +64,15 @@
     };
   }
 
-  function shortDay(day) {
+  function shortDay(day, url) {
+    var has = Boolean(url);
     return {
       day: day,
       type: "youtube",
-      url: "",
-      title: "Short coming soon",
+      url: url || "",
+      title: has ? "A short video" : "Short coming soon",
       text: "",
-      caption: "A short video lands here soon.",
+      caption: has ? "" : "A short video lands here soon.",
       alt: ""
     };
   }
@@ -110,13 +111,13 @@
     days: [
       showDay(1, "The Price Is Right", "assets/g/a1.gif", "A television game-show host in a plaid jacket pointing toward the camera."),
       sunDay(2),
-      birdDay(3, "assets/g/c1.jpg"),
-      shortDay(4),
+      shortDay(3, "https://www.youtube.com/shorts/Iyi2LGfqRkg"),
+      birdDay(4, "assets/g/c2.jpg"),
       spinDay(5),
       showDay(6, "Family Feud", "assets/g/b1.gif", "A television game-show answer board, with a large red X over two of the answers."),
       spinDay(7),
-      birdDay(8, "assets/g/c2.jpg"),
-      shortDay(9),
+      birdDay(8, "assets/g/c1.jpg"),
+      shortDay(9, "https://www.youtube.com/shorts/4UTnXWxvaSQ"),
       {
         day: 10,
         type: "mixed",
