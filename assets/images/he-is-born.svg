@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" role="img" aria-label="A radiant sunrise and the star of Bethlehem">
+  <defs>
+    <radialGradient id="dawn" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="38%" stop-color="#f6c15a"/>
+      <stop offset="70%" stop-color="#c46a3a"/>
+      <stop offset="100%" stop-color="#1c3344"/>
+    </radialGradient>
+    <radialGradient id="glory" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#fff8df" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#ffd56a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffd56a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunface" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#fff6c2"/>
+      <stop offset="52%" stop-color="#ffcf4d"/>
+      <stop offset="100%" stop-color="#f0a322"/>
+    </radialGradient>
+  </defs>
+  <rect width="880" height="560" rx="36" fill="url(#dawn)"/>
+  <rect width="880" height="560" rx="36" fill="url(#glory)"/>
+  <g fill="#143528" opacity="0.9">
+    <polygon points="70,470 110,400 150,470"/>
+    <polygon points="118,478 150,418 182,478"/>
+    <polygon points="700,478 742,400 784,478"/>
+    <polygon points="752,486 786,424 820,486"/>
+  </g>
+  <g fill="#8e2433">
+    <circle cx="96" cy="468" r="6"/>
+    <circle cx="128" cy="476" r="5"/>
+    <circle cx="758" cy="470" r="6"/>
+    <circle cx="792" cy="480" r="5"/>
+  </g>
+  <g fill="#f6b13a">
+    <polygon points="440,250 455,150 470,250"/>
+    <polygon points="500,262 560,190 530,278"/>
+    <polygon points="548,300 640,270 560,328"/>
+    <polygon points="560,360 630,410 548,390"/>
+    <polygon points="530,410 560,490 490,430"/>
+    <polygon points="470,430 440,510 410,430"/>
+    <polygon points="390,410 320,490 350,430"/>
+    <polygon points="332,360 250,410 320,390"/>
+    <polygon points="320,300 240,270 332,328"/>
+    <polygon points="340,262 280,190 380,278"/>
+  </g>
+  <g fill="#ffe7a3">
+    <polygon points="455,248 462,196 470,248"/>
+    <polygon points="520,280 575,230 535,292"/>
+    <polygon points="545,340 600,360 540,358"/>
+    <polygon points="500,400 520,460 475,412"/>
+    <polygon points="405,400 360,460 380,412"/>
+    <polygon points="335,340 280,360 340,358"/>
+    <polygon points="360,280 305,230 345,292"/>
+  </g>
+  <polygon points="440,78 452,112 488,114 460,136 470,172 440,152 410,172 420,136 392,114 428,112" fill="#fff8e4"/>
+  <polygon points="440,92 448,114 472,116 454,130 460,152 440,140 420,152 426,130 408,116 432,114" fill="#f0d48a"/>
+  <circle cx="440" cy="318" r="78" fill="url(#sunface)"/>
+  <ellipse cx="414" cy="328" rx="10" ry="6" fill="#ffb0a0" opacity="0.85"/>
+  <ellipse cx="466" cy="328" rx="10" ry="6" fill="#ffb0a0" opacity="0.85"/>
+  <path d="M416 308c5-10 14-10 18 0" fill="none" stroke="#7a3b16" stroke-width="4" stroke-linecap="round"/>
+  <path d="M450 308c5-10 14-10 18 0" fill="none" stroke="#7a3b16" stroke-width="4" stroke-linecap="round"/>
+  <path d="M420 338c12 16 30 16 42 0" fill="none" stroke="#7a3b16" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The birch calendar</title>
+  <meta name="description" content="A handmade Advent calendar for a small circle of friends. Twenty-five birch doors, one for each morning from December 1 through Christmas.">
+  <meta name="theme-color" content="#13261d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- After you change content.js or replace a picture, bump this one value and deploy. -->
+  <script>window.ADVENT_VERSION = "1";</script>
+  <script>document.write('<link rel="stylesheet" href="styles.css?v=' + encodeURIComponent(window.ADVENT_VERSION) + '">');</script>
+</head>
+<body>
+  <a class="skip" href="#doors">Skip to the doors</a>
+  <div class="snow" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="page">
+    <p id="banner" class="banner" role="status"></p>
+    <div class="frame">
+      <img class="garland" data-src="assets/images/garland.svg" alt="">
+      <span class="bauble bauble-left" aria-hidden="true"></span>
+      <span class="bauble bauble-right" aria-hidden="true"></span>
+      <div class="board">
+        <div class="lights" aria-hidden="true">
+          <svg class="light-wire" viewBox="0 0 1000 80" preserveAspectRatio="none">
+            <path d="M0 18 C 90 68, 150 8, 250 46 S 420 6, 520 50 S 700 14, 820 48 S 940 18, 1000 34" fill="none" stroke="#2a2118" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="bulbs">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <header class="mast">
+          <p class="eyebrow" id="eyebrow">December</p>
+          <h1 id="title">The birch calendar</h1>
+          <p class="lede" id="lede">Twenty-five little doors on birch bark.</p>
+        </header>
+        <noscript>
+          <p class="noscript">This calendar needs JavaScript to open the doors. Your progress stays on this device either way.</p>
+        </noscript>
+        <div class="doors" id="doors" aria-label="Calendar doors"></div>
+      </div>
+    </div>
+    <footer class="colophon">
+      <div class="controls">
+        <button type="button" class="btn" id="sound" aria-pressed="false">Sound is off</button>
+        <button type="button" class="btn" id="reset">Reset my calendar</button>
+      </div>
+      <p>Opened doors are remembered in a cookie on this device for about 60 days, and nowhere else.</p>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="lightbox" aria-labelledby="lb-title">
+    <div class="modal-frame">
+      <button type="button" class="modal-close" id="lb-close">Close</button>
+      <p class="modal-kicker" id="lb-kicker"></p>
+      <div id="lb-body"></div>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var version = encodeURIComponent(window.ADVENT_VERSION || "1");
+      function load(url) {
+        return fetch(url, { cache: "no-cache" }).then(function (res) {
+          if (!res.ok) throw new Error(url);
+          return res.text();
+        }).then(function (code) {
+          var script = document.createElement("script");
+          script.textContent = code;
+          document.body.appendChild(script);
+        });
+      }
+      load("content.js?v=" + version).then(function () {
+        return load("app.js?v=" + version);
+      }).catch(function () {
+        var doors = document.getElementById("doors");
+        if (doors) doors.textContent = "The calendar files did not load. Refresh the page.";
+      });
+    })();
+  </script>
+</body>
+</html>
