@@ -306,6 +306,20 @@ h1 {
   color: var(--ink-soft);
   font-size: 1rem;
 }
+.lamps {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto 2px;
+}
+.lamps[hidden] {
+  display: none;
+}
+.lamps-art {
+  display: block;
+  width: min(168px, 52vw);
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(60, 30, 10, 0.22));
+}
 
 .noscript {
   margin: 8px 8px 0;

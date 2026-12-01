@@ -104,7 +104,7 @@
     };
   }
 
-  function lampDay(day, src, url) {
+  function lampDay(day, src, url, alt) {
     return {
       day: day,
       type: "youtube",
@@ -112,7 +112,7 @@
       title: "A short video",
       text: "",
       src: src,
-      alt: "A wooden candelabrum with nine branches. The taller center candle and one candle on the far right are lit; the others are unlit.",
+      alt: alt || "A wooden candelabrum with nine branches. The taller center candle and one candle on the far right are lit; the others are unlit.",
       url: url,
       caption: ""
     };
@@ -143,7 +143,7 @@
         caption: ""
       },
       showDay(11, "The Price Is Right", "assets/g/a2.gif", "A contestant spinning a large numbered prize wheel on a game-show stage."),
-      sunDay(12),
+      lampDay(12, "assets/g/h2.svg", "https://www.youtube.com/shorts/THtEYfajKbY", "A wooden candelabrum with nine branches. The taller center candle and all eight side candles are lit."),
       cantStop(13),
       birdDay(14, "assets/g/c3.jpg"),
       shortDay(15, "https://www.youtube.com/shorts/cxPHLpJJnEs"),
@@ -154,7 +154,7 @@
       sunDay(20),
       showDay(21, "The Price Is Right", "assets/g/a3.gif", "A chip bouncing down a brightly colored pegged game board."),
       cantStop(22),
-      shortDay(23),
+      sunDay(23),
       birdDay(24, "assets/g/c5.jpg"),
       {
         day: 25,

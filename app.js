@@ -528,6 +528,109 @@
     return slot;
   }
 
+
+  function lampsNight() {
+    var day = effectiveDay();
+    if (day < 1 || day > 12) return null;
+    if (day < 4) return 0;
+    if (day >= 12) return 8;
+    return day - 3;
+  }
+
+  function lampsBarY(x) {
+    var t = (x - 30) / 360;
+    return 198 + 2 * t * (1 - t) * (168 - 198);
+  }
+
+  function lampsFlame(x, y, delay) {
+    return '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')">' +
+      '<ellipse cx="0" cy="-10" rx="16" ry="18" fill="url(#lm-glow)"/>' +
+      '<g class="lm-flicker" style="animation-delay:' + delay + 's">' +
+      '<path d="M0 2 C-5 -4, -6 -11, -2 -19 C-1 -22, 0 -25, 0 -25 C0 -25, 1 -22, 2 -19 C6 -11, 5 -4, 0 2 Z" fill="url(#lm-flame)"/>' +
+      '<path d="M0 0 C-2 -5, -2 -10, 0 -16 C2 -10, 2 -5, 0 0 Z" fill="#fff8e0" opacity=".9"/>' +
+      "</g></g>";
+  }
+
+  function lampsMark(night) {
+    var xs = [40, 82, 124, 166, 254, 296, 338, 380];
+    var parts = [];
+    var i, x, y, cupY, top, wickY, lit;
+    parts.push('<ellipse cx="210" cy="318" rx="128" ry="10" fill="#0d1a14" opacity=".35"/>');
+    parts.push('<path d="M100 268 C100 256, 136 248, 210 248 C284 248, 320 256, 320 268 L310 298 C310 310, 280 318, 210 318 C140 318, 110 310, 110 298 Z" fill="url(#lm-wood)" stroke="#241910" stroke-width="1.6"/>');
+    parts.push('<ellipse cx="210" cy="268" rx="108" ry="11" fill="none" stroke="url(#lm-gold)" stroke-width="3.6"/>');
+    parts.push('<g transform="translate(210 288)"><circle cx="0" cy="0" r="11" fill="url(#lm-gold)" stroke="#3a2718" stroke-width=".6"/><circle cx="0" cy="0" r="8.4" fill="#6a4a1e"/><path d="M0 -7 L6.2 3.6 H-6.2 Z" fill="#fff1c4"/><path d="M0 7 L-6.2 -3.6 H6.2 Z" fill="#fff1c4"/></g>');
+    parts.push('<rect x="192" y="232" width="36" height="18" rx="4" fill="url(#lm-gold)" stroke="#3a2718" stroke-width="1"/>');
+    parts.push('<path d="M201 240 L204 88 L216 88 L219 240 Z" fill="url(#lm-wood-v)" stroke="#241910" stroke-width="1.1"/>');
+    parts.push('<rect x="203" y="214" width="14" height="4.5" rx="1.2" fill="url(#lm-gold)"/>');
+    parts.push('<path d="M24 200 C80 160, 140 156, 210 156 C280 156, 340 160, 396 200 L390 214 C336 178, 280 176, 210 176 C140 176, 84 178, 30 214 Z" fill="url(#lm-wood-h)" stroke="#241910" stroke-width="1.4"/>');
+    parts.push('<path d="M36 202 C90 168, 145 166, 210 166 C275 166, 330 168, 384 202" fill="none" stroke="url(#lm-gold)" stroke-width="2.2" stroke-linecap="round"/>');
+    for (i = 0; i < xs.length; i++) {
+      x = xs[i];
+      y = lampsBarY(x);
+      cupY = y - 16;
+      top = cupY - 12 - 38;
+      wickY = top - 1;
+      lit = night >= (8 - i);
+      parts.push('<path d="M' + (x - 3.2).toFixed(1) + " " + (y + 5).toFixed(1) + " L" + (x - 2.4).toFixed(1) + " " + (cupY + 4).toFixed(1) + " L" + (x + 2.4).toFixed(1) + " " + (cupY + 4).toFixed(1) + " L" + (x + 3.2).toFixed(1) + " " + (y + 5).toFixed(1) + ' Z" fill="url(#lm-wood-v)" stroke="#241910" stroke-width=".6"/>');
+      parts.push('<path d="M' + (x - 10).toFixed(1) + " " + (cupY + 5).toFixed(1) + " C" + (x - 10).toFixed(1) + " " + (cupY - 4).toFixed(1) + ", " + (x - 6).toFixed(1) + " " + (cupY - 8).toFixed(1) + ", " + x.toFixed(1) + " " + (cupY - 9).toFixed(1) + " C" + (x + 6).toFixed(1) + " " + (cupY - 8).toFixed(1) + ", " + (x + 10).toFixed(1) + " " + (cupY - 4).toFixed(1) + ", " + (x + 10).toFixed(1) + " " + (cupY + 5).toFixed(1) + ' Z" fill="url(#lm-gold)" stroke="#3a2718" stroke-width=".9"/>');
+      parts.push('<ellipse cx="' + x + '" cy="' + (cupY - 8.5).toFixed(1) + '" rx="6.2" ry="2.1" fill="#2d1c12"/>');
+      parts.push('<rect x="' + (x - 5) + '" y="' + top.toFixed(1) + '" width="10" height="38" rx="3.2" fill="url(#lm-candle)" stroke="#cbb892" stroke-width=".6"/>');
+      if (lit) {
+        parts.push('<path d="M' + x + " " + (wickY + 4).toFixed(1) + " L" + x + " " + (wickY - 3).toFixed(1) + '" fill="none" stroke="#3a2718" stroke-width=".9" stroke-linecap="round"/>');
+        parts.push(lampsFlame(x, wickY - 2, 0.12 * i));
+      } else {
+        parts.push('<path d="M' + x + " " + (wickY + 4).toFixed(1) + " L" + x + " " + (wickY - 2).toFixed(1) + '" fill="none" stroke="#4a3426" stroke-width=".8" stroke-linecap="round"/>');
+      }
+    }
+    cupY = 86;
+    top = cupY - 12 - 50;
+    wickY = top - 1;
+    parts.push('<rect x="202" y="84" width="16" height="7" rx="2" fill="url(#lm-gold)" stroke="#3a2718" stroke-width=".8"/>');
+    parts.push('<path d="M200 ' + (cupY + 6) + " C200 " + (cupY - 5) + ", 204 " + (cupY - 9) + ", 210 " + (cupY - 10) + " C216 " + (cupY - 9) + ", 220 " + (cupY - 5) + ", 220 " + (cupY + 6) + ' Z" fill="url(#lm-gold)" stroke="#3a2718" stroke-width=".9"/>');
+    parts.push('<ellipse cx="210" cy="' + (cupY - 9) + '" rx="6.4" ry="2.1" fill="#2d1c12"/>');
+    parts.push('<rect x="204.5" y="' + top + '" width="11" height="50" rx="3.4" fill="url(#lm-candle)" stroke="#cbb892" stroke-width=".6"/>');
+    if (night > 0) {
+      parts.push('<path d="M210 ' + (wickY + 4) + " L210 " + (wickY - 4) + '" fill="none" stroke="#3a2718" stroke-width=".9" stroke-linecap="round"/>');
+      parts.push(lampsFlame(210, wickY - 2, 0));
+    } else {
+      parts.push('<path d="M210 ' + (wickY + 4) + " L210 " + (wickY - 2) + '" fill="none" stroke="#4a3426" stroke-width=".8" stroke-linecap="round"/>');
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" class="lamps-art" aria-hidden="true">' +
+      "<defs>" +
+      '<linearGradient id="lm-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a5c3c"/><stop offset="100%" stop-color="#3d2718"/></linearGradient>' +
+      '<linearGradient id="lm-wood-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a2416"/><stop offset="50%" stop-color="#8a5c3c"/><stop offset="100%" stop-color="#3a2416"/></linearGradient>' +
+      '<linearGradient id="lm-wood-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a2416"/><stop offset="40%" stop-color="#7a5234"/><stop offset="100%" stop-color="#2d1c12"/></linearGradient>' +
+      '<linearGradient id="lm-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff1c4"/><stop offset="45%" stop-color="#e2b65c"/><stop offset="100%" stop-color="#8a6428"/></linearGradient>' +
+      '<linearGradient id="lm-candle" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e4d3ae"/><stop offset="40%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#d6c196"/></linearGradient>' +
+      '<linearGradient id="lm-flame" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0%" stop-color="#c4471a"/><stop offset="40%" stop-color="#ff8a2a"/><stop offset="100%" stop-color="#fff6d8"/></linearGradient>' +
+      '<radialGradient id="lm-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7a0" stop-opacity=".85"/><stop offset="100%" stop-color="#ffb15a" stop-opacity="0"/></radialGradient>' +
+      "<style>.lm-flicker{transform-origin:0px 2px;animation:lm-flicker 1.9s ease-in-out infinite}@keyframes lm-flicker{0%,100%{transform:scale(1,1)}40%{transform:scale(.94,1.08)}70%{transform:scale(1.05,.95)}}@media (prefers-reduced-motion:reduce){.lm-flicker{animation:none}}</style>" +
+      "</defs>" + parts.join("") + "</svg>";
+  }
+
+  function paintLamps() {
+    var box = document.getElementById("lamps");
+    if (!box) return;
+    var night = lampsNight();
+    if (night === null) {
+      box.hidden = true;
+      box.replaceChildren();
+      box.removeAttribute("aria-label");
+      box.removeAttribute("role");
+      return;
+    }
+    box.hidden = false;
+    box.setAttribute("role", "img");
+    if (night === 0) {
+      box.setAttribute("aria-label", "A wooden menorah with its candles unlit.");
+    } else if (night === 1) {
+      box.setAttribute("aria-label", "A wooden menorah with the center candle and one night candle lit.");
+    } else {
+      box.setAttribute("aria-label", "A wooden menorah with the center candle and " + night + " night candles lit.");
+    }
+    box.innerHTML = lampsMark(night);
+  }
+
   function setupBanner() {
     var message = "";
     if (previewAll) {
@@ -553,6 +656,7 @@
     doorsEl.append(renderSlot(day));
   });
   setupBanner();
+  paintLamps();
   paintSound();
 
   soundBtn.addEventListener("click", function () {
