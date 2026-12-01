@@ -12,7 +12,7 @@
  * alt           Describe the picture for someone who cannot see it.
  * url           For a mixed door, the button link. For youtube, a link or id.
  * linkLabel     Button label, when url is a link you want shown.
- * presentation  How it should look: "tag", "sun", "wheel", "gems", or omit.
+ * presentation  How it should look: "tag", "sun", "wheel", "gems", "bird", or omit.
  *
  * YouTube: paste any of these into url, or leave "" for "Short coming soon".
  *   https://www.youtube.com/shorts/VIDEO_ID
@@ -26,8 +26,6 @@
  * not in this comment block.
  */
 (function () {
-  var promptNote = "From the 36 Questions (Aron, Melinat, Aron, Vallone and Bator, 1997) — a friendly one.";
-
   function spinDay(day) {
     return {
       day: day,
@@ -92,16 +90,16 @@
     };
   }
 
-  function question(day, text) {
+  function birdDay(day, src) {
     return {
       day: day,
-      type: "text",
-      presentation: "tag",
-      title: "Conversation starter",
-      text: text,
-      src: "",
-      alt: "",
-      caption: promptNote
+      type: "image",
+      presentation: "bird",
+      title: "Rare bird",
+      text: "post your birds",
+      src: src,
+      alt: "A photograph of a rare bird.",
+      caption: ""
     };
   }
 
@@ -112,12 +110,12 @@
     days: [
       showDay(1, "The Price Is Right", "assets/g/a1.gif", "A television game-show host in a plaid jacket pointing toward the camera."),
       sunDay(2),
-      question(3, "When did you last sing to yourself? To someone else?"),
+      birdDay(3, "assets/g/c1.jpg"),
       shortDay(4),
       spinDay(5),
       showDay(6, "Family Feud", "assets/g/b1.gif", "A television game-show answer board, with a large red X over two of the answers."),
       spinDay(7),
-      question(8, "Before making a phone call, do you ever rehearse what you're going to say? Why?"),
+      birdDay(8, "assets/g/c2.jpg"),
       shortDay(9),
       {
         day: 10,
@@ -132,17 +130,17 @@
       showDay(11, "The Price Is Right", "assets/g/a2.gif", "A contestant spinning a large numbered prize wheel on a game-show stage."),
       sunDay(12),
       cantStop(13),
-      question(14, "Is there something you've dreamed of doing for a long time? Why haven't you done it?"),
+      birdDay(14, "assets/g/c3.jpg"),
       shortDay(15),
       showDay(16, "Family Feud", "assets/g/b2.gif", "A game-show host reacting with surprise, with contestants smiling behind him."),
       spinDay(17),
       shortDay(18),
-      question(19, "Would you like to be famous? In what way?"),
+      birdDay(19, "assets/g/c4.jpg"),
       sunDay(20),
       showDay(21, "The Price Is Right", "assets/g/a3.gif", "A chip bouncing down a brightly colored pegged game board."),
       cantStop(22),
       shortDay(23),
-      question(24, "For what in your life do you feel most grateful?"),
+      birdDay(24, "assets/g/c5.jpg"),
       {
         day: 25,
         type: "image",

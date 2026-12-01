@@ -297,11 +297,29 @@
 
   function buildBody(day) {
     var frag = document.createDocumentFragment();
+    if (day.presentation === "bird") {
+      var bird = el("div", "bird-card");
+      bird.append(heading(day.title || "Rare bird"));
+      var ornament = el("div", "ornament");
+      var cord = el("span", "ornament-cord");
+      cord.setAttribute("aria-hidden", "true");
+      var cap = el("span", "ornament-cap");
+      cap.setAttribute("aria-hidden", "true");
+      ornament.append(cord);
+      ornament.append(cap);
+      var frame = el("div", "ornament-frame");
+      if (day.src) frame.append(picture(day, "ornament-photo"));
+      ornament.append(frame);
+      bird.append(ornament);
+      bird.append(el("p", "festive bird-line", day.text || "post your birds"));
+      frag.append(bird);
+      return frag;
+    }
     if (day.presentation === "tag") {
       var tag = el("div", "tag");
       tag.append(el("div", "tag-string"));
       tag.append(el("div", "tag-hole"));
-      tag.append(el("p", "eyebrow", day.title || "Conversation starter"));
+      tag.append(el("p", "eyebrow", day.title || ("December " + day.day)));
       tag.append(heading(day.text || "", "tag-question"));
       if (day.caption) tag.append(el("p", "modal-caption", day.caption));
       frag.append(tag);
@@ -412,7 +430,17 @@
   function cavity(day) {
     var box = el("span", "cavity");
     box.setAttribute("aria-hidden", "true");
-    if (day.presentation === "wheel") {
+    if (day.presentation === "bird") {
+      var stack = el("span", "cavity-stack");
+      if (day.src) {
+        var photo = el("img", "cavity-img ornament-mini");
+        photo.src = versioned(day.src);
+        photo.alt = "";
+        stack.append(photo);
+      }
+      stack.append(el("span", "cavity-spin", day.text || "post your birds"));
+      box.append(stack);
+    } else if (day.presentation === "wheel") {
       var stack = el("span", "cavity-stack");
       if (day.src) {
         var wheel = el("img", "mini-wheel wheel-spin");

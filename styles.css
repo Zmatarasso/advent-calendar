@@ -699,6 +699,75 @@ dialog::backdrop { background: rgba(10, 18, 14, 0.74); }
   margin: 0 auto;
   border-radius: 16px;
 }
+
+.bird-card { text-align: center; }
+.ornament {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 4px auto 0;
+  padding-top: 20px;
+}
+.ornament-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--berry);
+  transform: translateX(-50%);
+}
+.ornament-cap {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 2;
+  width: 38px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, #8a6428);
+  box-shadow: 0 1px 0 #5a3d18, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.ornament-cap::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  background: transparent;
+}
+.ornament-frame {
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold) 42%, #8a6428);
+  box-shadow:
+    0 0 0 3px var(--berry-deep),
+    0 12px 24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.ornament-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #152019;
+}
+.bird-line {
+  margin-top: 12px;
+}
+.cavity-stack .ornament-mini {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--gold);
+  max-height: 58%;
+  object-fit: cover;
+}
+
 .missing {
   margin: 8px 0;
   padding: 12px;

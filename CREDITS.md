@@ -15,11 +15,15 @@ All four families are under the [SIL Open Font License 1.1](assets/fonts/OFL.txt
 | [Caveat](https://github.com/googlefonts/caveat) | Door numbers and informal display lettering | Copyright 2014 The Caveat Project Authors |
 | [Great Vibes](https://github.com/googlefonts/great-vibes) | Script lettering | Copyright 2010 The Great Vibes Project Authors |
 
-## Conversation prompts
+## Photographs
 
-A few short, friendly excerpts from the "36 Questions" closeness procedure appear on the calendar. The full set is not reproduced, and the wording is not listed in this public repository.
+A few photographs from [Wikimedia Commons](https://commons.wikimedia.org/) are self-hosted in this repository (resized JPEGs). They are used under the licenses below, which remain in force for these copies. Attribution is listed here without saying which door uses which picture.
 
-Source: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D., & Bator, R. J. (1997). The experimental generation of interpersonal closeness: A procedure and some preliminary findings. *Personality and Social Psychology Bulletin, 23*(4), 363–377.
+- Tuxyso, *Schuhschnabel Weltvogelpark Walsrode 2014*, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schuhschnabel_Weltvogelpark_Walsrode_2014.jpg)
+- Kimberley Collins, *Kākāpō at Dunedin Wildlife Hospital*, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:K%C4%81k%C4%81p%C5%8D_at_Dunedin_Wildlife_Hospital.jpg)
+- Giles Laurent, *Male Resplendent quetzal in Los Quetzales National Park*, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:058_Male_Resplendent_quetzal_in_Los_Quetzales_National_Park_Photo_by_Giles_Laurent.jpg)
+- Murray Foubister, *Hoatzin (Opisthocomus hoazin)*, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:4_day_trip_to_La_Selva_Lodge_on_the_Napo_River_in_the_Amazon_jungle_of_E._Ecuador_-_Hoatzin_(Opisthocomus_hoazin)_-_(26592958760).jpg)
+- JJ Harrison, *Kagu 0A2A2595*, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kagu_0A2A2595.jpg)
 
 ## Pictures and animations
 

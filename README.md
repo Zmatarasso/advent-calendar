@@ -50,10 +50,6 @@ Leave `url` as `""` and the door says "Short coming soon" without contacting You
 
 This is the only third-party request the site makes, and only after that click. The calendar's own cookie is a first-party memory of opened doors, so it does not need a consent banner. YouTube is a different tradeoff: once Play is pressed, YouTube can see that the browser asked for the video. `youtube-nocookie` avoids the cookie-setting domain until playback, but it is still YouTube. If that is too much, leave the link out and use the Watch on YouTube line only — or keep the door empty.
 
-### Conversation starters
-
-Some doors are short conversation prompts. They render as a kraft gift tag. The academic source is cited in [CREDITS.md](CREDITS.md). The wording itself is not listed here.
-
 ## Try a future day
 
 Add a query to the address. A red banner explains that you are testing, and doors you open in that mode are **not** saved.
