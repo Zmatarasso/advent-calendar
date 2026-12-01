@@ -364,6 +364,14 @@
       if (day.caption) frag.append(el("p", "modal-caption", day.caption));
       return frag;
     }
+    if (day.presentation === "lamp") {
+      var lamp = el("div", "lamp-card");
+      lamp.append(heading(day.title || "A short video"));
+      if (day.src) lamp.append(picture(day, "lamp-art"));
+      lamp.append(youtubeBlock(day, youtubeId(day)));
+      frag.append(lamp);
+      return frag;
+    }
     if (day.type === "youtube") {
       var id = youtubeId(day);
       frag.append(heading(day.title || (id ? "A short video" : "Short coming soon")));
@@ -472,6 +480,13 @@
       box.append(gems);
     } else if (day.presentation === "tag" || (day.type === "text" && day.text)) {
       box.append(el("span", "cavity-copy", day.text || ""));
+    } else if (day.presentation === "lamp") {
+      if (day.src) {
+        var lamp = el("img", "cavity-img");
+        lamp.src = versioned(day.src);
+        lamp.alt = "";
+        box.append(lamp);
+      }
     } else if (day.type === "youtube") {
       var mini = el("span", "yt-mini");
       mini.append(el("span", "yt-mini-play"));

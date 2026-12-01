@@ -927,6 +927,22 @@ dialog::backdrop { background: rgba(10, 18, 14, 0.74); }
   color: var(--berry-deep);
   font-weight: 700;
 }
+
+.lamp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lamp-art {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 8px 16px rgba(60, 30, 10, 0.28)) drop-shadow(0 0 14px rgba(226, 182, 92, 0.32));
+}
+.lamp-card .yt-frame {
+  width: min(100%, calc(44dvh * 9 / 16), 260px);
+}
 .yt { display: flex; flex-direction: column; align-items: center; }
 .yt-frame {
   width: min(100%, calc(62dvh * 9 / 16), 315px);

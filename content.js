@@ -12,7 +12,7 @@
  * alt           Describe the picture for someone who cannot see it.
  * url           For a mixed door, the button link. For youtube, a link or id.
  * linkLabel     Button label, when url is a link you want shown.
- * presentation  How it should look: "tag", "sun", "wheel", "gems", "bird", or omit.
+ * presentation  How it should look: "tag", "sun", "wheel", "gems", "bird", "lamp", or omit.
  *
  * YouTube: paste any of these into url, or leave "" for "Short coming soon".
  *   https://www.youtube.com/shorts/VIDEO_ID
@@ -104,6 +104,20 @@
     };
   }
 
+  function lampDay(day, src, url) {
+    return {
+      day: day,
+      type: "youtube",
+      presentation: "lamp",
+      title: "A short video",
+      text: "",
+      src: src,
+      alt: "A wooden candelabrum with nine branches. The taller center candle and one candle on the far right are lit; the others are unlit.",
+      url: url,
+      caption: ""
+    };
+  }
+
   window.ADVENT = {
     year: 2026,
     title: "The birch calendar",
@@ -112,7 +126,7 @@
       showDay(1, "The Price Is Right", "assets/g/a1.gif", "A television game-show host in a plaid jacket pointing toward the camera."),
       sunDay(2),
       shortDay(3, "https://www.youtube.com/shorts/Iyi2LGfqRkg"),
-      birdDay(4, "assets/g/c2.jpg"),
+      lampDay(4, "assets/g/h1.svg", "https://www.youtube.com/shorts/_12vc_l8cXE"),
       spinDay(5),
       showDay(6, "Family Feud", "assets/g/b1.gif", "A television game-show answer board, with a large red X over two of the answers."),
       spinDay(7),
@@ -135,7 +149,7 @@
       shortDay(15, "https://www.youtube.com/shorts/cxPHLpJJnEs"),
       showDay(16, "Family Feud", "assets/g/b2.gif", "A game-show host reacting with surprise, with contestants smiling behind him."),
       spinDay(17),
-      shortDay(18),
+      birdDay(18, "assets/g/c2.jpg"),
       birdDay(19, "assets/g/c4.jpg"),
       sunDay(20),
       showDay(21, "The Price Is Right", "assets/g/a3.gif", "A chip bouncing down a brightly colored pegged game board."),
